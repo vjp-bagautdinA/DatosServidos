@@ -28,6 +28,8 @@ flowchart TD
 | Python | X.X | Backend |
 | PostgreSQL | X.X | Base de datos |
 | Docker | X.X | Contenedores |
+| Apache | 2.4.59 | Backet |
+| Certbot | 2.4.59 | SSL |
 
 ## 4. Diseño de la base de datos
 
