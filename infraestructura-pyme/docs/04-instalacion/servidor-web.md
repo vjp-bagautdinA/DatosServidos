@@ -35,3 +35,12 @@ git commit -m "feat(web): configurar virtual host para pyme y permisos del direc
 ## 3. Activación de HTTPS con certificado SSL
 
 Configuré Certbot con Let's Encrypt para emitir e instalar el certificado SSL del dominio, habilitando el acceso seguro por el puerto 443. También activé la redirección automática de todo el tráfico HTTP hacia HTTPS y dejé documentada la renovación automática del certificado.
+
+```bash
+git add infraestructura-pyme/docs/04-instalacion/servidor-web.md
+git commit -m "feat(web): habilitar HTTPS con Let's Encrypt y redireccion desde HTTP"
+```
+
+## 4. Endurecimiento (Hardening) y gestión de logs
+
+Oculté la versión de Nginx en las cabeceras de respuesta (`server_tokens off`), añadí cabeceras básicas de seguridad (`X-Frame-Options`, `X-Content-Type-Options`) y activé la compresión Gzip. Por último, configuré rutas dedicadas para los logs de acceso y errores en `/var/log/nginx/` para facilitar su posterior monitorización.

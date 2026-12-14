@@ -35,3 +35,12 @@ git commit -m "feat(bd): crear base de datos pyme_prod, usuario app_pyme y tabla
 ## 3. Aseguramiento del acceso y optimización de consultas
 
 Revisé la configuración de red en `postgresql.conf` para asegurarme de que el servicio solo escuche en `localhost` y no quede expuesto a internet. Además, comprobé que `pg_hba.conf` utilice autenticación `scram-sha-256` y creé un índice compuesto en `pedidos(cliente_id, fecha)` para agilizar las consultas más frecuentes.
+
+```bash
+git add infraestructura-pyme/docs/04-instalacion/base-de-datos.md
+git commit -m "fix(bd): restringir acceso a localhost y anadir indice en tabla pedidos"
+```
+
+## 4. Automatización de copias de seguridad
+
+Siguiendo la política de backups del proyecto, preparé el script `/usr/local/bin/backup-bd.sh` usando `pg_dump` y lo programé en `cron` para que genere volcados diarios a las 02:00 AM. Hice una prueba manual para comprobar que el archivo `.sql.gz` se generaba correctamente y dejé documentado cómo restaurarlo.
