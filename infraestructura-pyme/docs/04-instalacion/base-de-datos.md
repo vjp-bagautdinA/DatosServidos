@@ -44,3 +44,16 @@ git commit -m "fix(bd): restringir acceso a localhost y anadir indice en tabla p
 ## 4. Automatización de copias de seguridad
 
 Siguiendo la política de backups del proyecto, preparé el script `/usr/local/bin/backup-bd.sh` usando `pg_dump` y lo programé en `cron` para que genere volcados diarios a las 02:00 AM. Hice una prueba manual para comprobar que el archivo `.sql.gz` se generaba correctamente y dejé documentado cómo restaurarlo.
+
+```bash
+git add infraestructura-pyme/docs/04-instalacion/base-de-datos.md
+git commit -m "chore(bd): configurar y documentar backup automatico diario con pg_dump"
+```
+
+## Subida de cambios y Pull Request
+
+Al terminar, revisé los commits realizados y subí la rama al repositorio remoto para abrir el Pull Request hacia `main`:
+
+```bash
+git push -u origin feature/servidor-web-y-bd
+```

@@ -44,3 +44,16 @@ git commit -m "feat(web): habilitar HTTPS con Let's Encrypt y redireccion desde 
 ## 4. Endurecimiento (Hardening) y gestión de logs
 
 Oculté la versión de Nginx en las cabeceras de respuesta (`server_tokens off`), añadí cabeceras básicas de seguridad (`X-Frame-Options`, `X-Content-Type-Options`) y activé la compresión Gzip. Por último, configuré rutas dedicadas para los logs de acceso y errores en `/var/log/nginx/` para facilitar su posterior monitorización.
+
+```bash
+git add infraestructura-pyme/docs/04-instalacion/servidor-web.md
+git commit -m "fix(web): aplicar medidas de hardening, compresion gzip y logs dedicados"
+```
+
+## Subida de cambios y Pull Request
+
+Una vez finalizada y documentada la configuración del servidor web, subí los nuevos commits a la rama remota para actualizar el Pull Request hacia `main`:
+
+```bash
+git push -u origin feature/servidor-web-y-bd
+```
