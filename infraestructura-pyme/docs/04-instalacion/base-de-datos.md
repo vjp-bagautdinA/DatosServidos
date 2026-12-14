@@ -26,3 +26,12 @@ git commit -m "feat(bd): instalar y documentar configuracion inicial de PostgreS
 ## 2. Creación de la base de datos, usuario de aplicación y tablas
 
 Para no utilizar el superusuario en producción, creé el rol `app_pyme` con su propia contraseña y la base de datos `pyme_prod` asignada a ese usuario con permisos limitados. También ejecuté el script SQL inicial para crear las tablas principales (`usuarios`, `clientes` y `pedidos`) y añadí esta estructura a la documentación.
+
+```bash
+git add infraestructura-pyme/docs/04-instalacion/base-de-datos.md
+git commit -m "feat(bd): crear base de datos pyme_prod, usuario app_pyme y tablas iniciales"
+```
+
+## 3. Aseguramiento del acceso y optimización de consultas
+
+Revisé la configuración de red en `postgresql.conf` para asegurarme de que el servicio solo escuche en `localhost` y no quede expuesto a internet. Además, comprobé que `pg_hba.conf` utilice autenticación `scram-sha-256` y creé un índice compuesto en `pedidos(cliente_id, fecha)` para agilizar las consultas más frecuentes.
