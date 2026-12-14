@@ -31,3 +31,6 @@ Por último, subí el commit a la rama remota para incluir la documentación del
 ```bash
 git push -u origin feature/servidor-web-y-bd
 ```
+
+## Reglas UFW
+- Permitir SSH solo desde IP de la oficina: `ufw allow from 192.168.1.0/24 to any port 22`
