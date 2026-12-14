@@ -36,4 +36,3 @@ Registro de los cambios realizados en el proyecto `infraestructura-pyme`.
 - Creación del README.md y CHANGELOG.md.
 - Ramas `feature/plataforma-base` y `feature/operaciones`.
 - Primeros commits y Pull Requests.
-
