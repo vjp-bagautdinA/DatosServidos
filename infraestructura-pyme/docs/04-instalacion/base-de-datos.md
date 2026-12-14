@@ -1,0 +1,28 @@
+# Documentación de Base de Datos del Servidor
+
+**Entorno:** Servidor de Producción (`infraestructura-pyme`)  
+**Motor de BD:** PostgreSQL 16  
+**Rama de trabajo:** `feature/servidor-web-y-bd`
+
+## Preparación de la rama
+
+Primero actualicé mi rama `main` local y creé la rama `feature/servidor-web-y-bd` para trabajar sin tocar directamente la rama principal protegida:
+
+```bash
+git checkout main
+git pull origin main
+git checkout -b feature/servidor-web-y-bd
+```
+
+## 1. Instalación y configuración inicial de PostgreSQL
+
+Instalé `postgresql` y `postgresql-contrib` en el servidor, habilité el servicio con `systemd` para que arranque automáticamente al iniciar el sistema y cambié la contraseña por defecto del usuario `postgres`. Después documenté todo el proceso y la versión instalada en `base-de-datos.md`.
+
+```bash
+git add infraestructura-pyme/docs/04-instalacion/base-de-datos.md
+git commit -m "feat(bd): instalar y documentar configuracion inicial de PostgreSQL"
+```
+
+## 2. Creación de la base de datos, usuario de aplicación y tablas
+
+Para no utilizar el superusuario en producción, creé el rol `app_pyme` con su propia contraseña y la base de datos `pyme_prod` asignada a ese usuario con permisos limitados. También ejecuté el script SQL inicial para crear las tablas principales (`usuarios`, `clientes` y `pedidos`) y añadí esta estructura a la documentación.
